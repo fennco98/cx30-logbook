@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CX-30 Logbook</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CX-30">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#faf7ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<style>
+/* ==========================================================================
+   less-is-more-ui 1.1.1 (tokens + components), by Mendiak.
+   https://www.npmjs.com/package/@mendiak/less-is-more-ui
+   Licensed GPL-3.0-only (see LICENSE). Inlined so the app works offline;
+   the demo-only "noisy" tokens are omitted and fonts use the system stack.
+   ========================================================================== */
+:root {
+  --gray-0: #000000; --gray-10: #111111; --gray-40: #444444; --gray-60: #666666; --gray-70: #aaaaaa;
+  --gray-80: #888888; --gray-90: #cccccc; --gray-94: #eeeeee; --gray-97: #f5f5f5; --gray-99: #fafafa; --gray-100: #ffffff;
+  --vignelli-red: #F03C31;
+  --step--2: 0.64rem; --step--1: 0.8rem; --step-0: 1rem; --step-1: 1.25rem; --step-2: 1.563rem; --step-3: 1.953rem; --step-4: 2.441rem;
+  --space-base: 0.5rem;
+  --space-1: calc(var(--space-base) * 1); --space-2: calc(var(--space-base) * 2); --space-3: calc(var(--space-base) * 3);
+  --space-4: calc(var(--space-base) * 4); --space-6: calc(var(--space-base) * 6); --space-8: calc(var(--space-base) * 8);
+  --ui-bg: var(--gray-100); --ui-text: var(--gray-0); --ui-text-muted: var(--gray-40); --ui-text-dim: var(--gray-60); --ui-text-para: var(--gray-10);
+  --ui-border-silent: var(--gray-0); --ui-border-strong: var(--gray-0);
+  --ui-surface: var(--gray-100); --ui-surface-alt: var(--gray-100);
+  --ui-accent: var(--vignelli-red); --ui-accent-ink: #C0271E;
+  --ui-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --ui-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+  --ui-leading-tight: 1.2; --ui-leading-body: 1.6; --ui-tracking-tight: -0.02em; --ui-tracking-wide: 0.05em;
+  --ui-radius: 2px; --ui-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Page additions (not from the package): an ivory ground for light mode,
+     with warm hairlines and muted text tuned to it; dark mode is unchanged. */
+  --ivory: #faf7ee;
+  --ui-bg: var(--ivory); --ui-surface: var(--ivory); --ui-surface-alt: var(--ivory);
+  --ui-text: #14120e; --ui-text-muted: #47423a; --ui-text-dim: #6b6458;
+  --ui-border-silent: #14120e; --ui-border-strong: #14120e;
+  --ui-hair: #ddd5c4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ui-bg: var(--gray-0); --ui-text: var(--gray-100); --ui-text-muted: var(--gray-70); --ui-text-dim: var(--gray-80); --ui-text-para: var(--gray-94);
+    --ui-border-silent: var(--gray-100); --ui-border-strong: var(--gray-100); --ui-surface: var(--gray-0); --ui-surface-alt: var(--gray-0);
+    --ui-accent: var(--vignelli-red); --ui-accent-ink: #ff6a5f; --ui-hair: var(--gray-40);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ui-bg: var(--gray-0); --ui-text: var(--gray-100); --ui-text-muted: var(--gray-70); --ui-text-dim: var(--gray-80); --ui-text-para: var(--gray-94);
+  --ui-border-silent: var(--gray-100); --ui-border-strong: var(--gray-100); --ui-surface: var(--gray-0); --ui-surface-alt: var(--gray-0);
+  --ui-accent: var(--vignelli-red); --ui-accent-ink: #ff6a5f; --ui-hair: var(--gray-40);
+  color-scheme: dark;
+}
+/* The page's own Light / Dark switch (data-lb-theme). It comes after the
+   viewer's rules so it wins over both the system setting and the viewer's
+   theme; "Auto" removes the attribute and hands control back. */
+:root[data-lb-theme="light"] {
+  --ui-bg: var(--ivory); --ui-surface: var(--ivory); --ui-surface-alt: var(--ivory);
+  --ui-text: #14120e; --ui-text-muted: #47423a; --ui-text-dim: #6b6458; --ui-text-para: var(--gray-10);
+  --ui-border-silent: #14120e; --ui-border-strong: #14120e;
+  --ui-accent: var(--vignelli-red); --ui-accent-ink: #C0271E; --ui-hair: #ddd5c4;
+  color-scheme: light;
+}
+:root[data-lb-theme="dark"] {
+  --ui-bg: var(--gray-0); --ui-text: var(--gray-100); --ui-text-muted: var(--gray-70); --ui-text-dim: var(--gray-80); --ui-text-para: var(--gray-94);
+  --ui-border-silent: var(--gray-100); --ui-border-strong: var(--gray-100); --ui-surface: var(--gray-0); --ui-surface-alt: var(--gray-0);
+  --ui-accent: var(--vignelli-red); --ui-accent-ink: #ff6a5f; --ui-hair: var(--gray-40);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+/* iOS zooms into inputs under 16px; keep them at 16px on touch screens. */
+@media (pointer: coarse) { .input, select.input, textarea.input { font-size: 16px; } }
+.file-btn { position: relative; overflow: hidden; }
+.file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+h1, h2, h3 { margin-top: 0; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background-color: var(--ui-accent); color: #ffffff; }
+*:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.essential-filters { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.essential-filters button { background: none; border: none; padding: 0 0 2px; font: inherit; text-decoration: none; color: var(--ui-text-dim); font-size: var(--step--1); font-weight: 400; cursor: pointer; transition: color var(--ui-transition); }
+.essential-filters button:hover { color: var(--ui-text); }
+.essential-filters button[aria-pressed="true"] { color: var(--ui-text); font-weight: 700; border-bottom: 2px solid var(--ui-text); }
+.spec-row { display: flex; justify-content: space-between; gap: var(--space-2); padding: 6px 0; border-bottom: 1px solid var(--ui-hair); }
+.spec-row:last-child { border-bottom: none; }
+.spec-row span:first-child { color: var(--ui-text-dim); font-size: var(--step--1); }
+.spec-row span:last-child { font-weight: 600; font-size: var(--step--1); color: var(--ui-text); text-align: right; }
+label { display: block; font-size: var(--step--1); font-weight: 600; margin-bottom: 4px; color: var(--ui-text); }
+.input { width: 100%; padding: 0.45rem 0.55rem; border: 1px solid var(--ui-border-strong); background: var(--ui-surface); color: var(--ui-text); font-family: var(--ui-font-sans); font-size: var(--step--1); border-radius: var(--ui-radius); min-width: 0; }
+.input::placeholder { color: var(--ui-text-dim); }
+.input:focus { outline: none; border-color: var(--ui-accent); }
+.field-message { font-size: var(--step--2); color: var(--ui-text-dim); font-style: italic; margin-top: 4px; display: block; }
+.button { display: inline-block; padding: 0.45rem 0.9rem; background-color: var(--ui-surface-alt); border: 1px solid var(--ui-text); color: var(--ui-text); text-decoration: none; cursor: pointer; transition: background-color var(--ui-transition), color var(--ui-transition); font-family: var(--ui-font-sans); font-weight: 500; font-size: var(--step--1); border-radius: var(--ui-radius); }
+.button:hover { background-color: var(--ui-text); color: var(--ui-surface); }
+.button--primary { background-color: var(--ui-accent); color: #ffffff; border-color: var(--ui-accent); }
+.button--primary:hover { background-color: var(--ui-text); border-color: var(--ui-text); color: var(--ui-surface); }
+
+/* ==========================================================================
+   Logbook layout. A 12-column sheet ruled like a service record:
+   figures across the top, the schedule and history on the left (8 cols),
+   the log form and reference material on the right (4 cols).
+   ========================================================================== */
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ui-bg); color: var(--ui-text); font-family: var(--ui-font-sans); font-size: 14px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-top: max(16px, env(safe-area-inset-top, 0px)); padding-bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 24px));
+  -webkit-font-smoothing: antialiased;
+}
+.sheet { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-3); }
+.mono, td.num { font-family: var(--ui-font-mono); font-variant-numeric: tabular-nums; }
+.dim { color: var(--ui-text-dim); }
+.small { font-size: var(--step--1); }
+.tiny { font-size: 11px; }
+a { color: var(--ui-text); text-decoration-color: var(--ui-accent); text-underline-offset: 2px; }
+p { margin: 0; }
+
+header.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: end; border-bottom: 2px solid var(--ui-border-strong); padding-bottom: var(--space-2); }
+header.top h1 { font-size: var(--step-3); letter-spacing: var(--ui-tracking-tight); font-weight: 700; margin: 2px 0 0; }
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ui-text-dim); }
+nav.jump { display: flex; gap: var(--space-2) var(--space-3); flex-wrap: wrap; justify-content: flex-end; }
+nav.jump a { font-size: var(--step--1); color: var(--ui-text-dim); text-decoration: none; }
+nav.jump a:hover { color: var(--ui-text); }
+.head-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
+.theme-switch { gap: var(--space-2); }
+.theme-switch button { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+@media (max-width: 640px) { header.top { grid-template-columns: minmax(0, 1fr); } nav.jump { justify-content: flex-start; } .head-right { align-items: flex-start; } }
+
+.figures { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--ui-border-silent); }
+.fig { padding: 6px var(--space-2) 10px 0; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fig + .fig { border-left: 1px solid var(--ui-hair); padding-left: var(--space-2); }
+.fig .v { font-family: var(--ui-font-mono); font-size: var(--step-2); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fig .v.alert { color: var(--ui-accent-ink); }
+.fig .k { font-size: 11px; color: var(--ui-text-dim); }
+@media (max-width: 760px) { .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fig:nth-child(odd) { border-left: none; padding-left: 0; } .fig { border-top: 1px solid var(--ui-hair); } .fig:nth-child(-n+2) { border-top: none; } }
+
+.notice { font-size: var(--step--1); border-left: 3px solid var(--ui-accent); padding: 4px 10px; }
+
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.main { grid-column: span 8; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.side { grid-column: span 4; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+@media (max-width: 920px) { .main, .side { grid-column: 1 / -1; } }
+
+section { min-width: 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); flex-wrap: wrap; border-bottom: 1px solid var(--ui-border-strong); padding-bottom: 4px; margin-bottom: 6px; }
+.sec-head h2 { font-size: var(--step-0); font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+.sec-head .meta { font-size: 11px; color: var(--ui-text-dim); }
+
+/* Dense tables */
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
+th { text-align: left; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ui-text-dim); font-weight: 600; padding: 4px 8px 4px 0; border-bottom: 1px solid var(--ui-hair); white-space: nowrap; }
+td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--ui-hair); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td .sub { display: block; font-size: 11px; color: var(--ui-text-dim); line-height: 1.35; margin-top: 1px; }
+.tag { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ui-text-dim); margin-left: 6px; white-space: nowrap; }
+.mark { display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: 1px; border: 1px solid var(--ui-text-dim); }
+tr.over .mark { background: var(--ui-accent); border-color: var(--ui-accent); }
+tr.soon .mark { background: var(--ui-text); border-color: var(--ui-text); }
+tr.over td.when { color: var(--ui-accent-ink); font-weight: 600; }
+tr.soon td.when { font-weight: 600; }
+tr.ok td { color: var(--ui-text-muted); }
+tr.ok td:first-child { color: var(--ui-text); }
+button.act { background: none; border: none; padding: 0; font: inherit; font-size: 12px; color: var(--ui-text); text-decoration: underline; text-decoration-color: var(--ui-accent); text-underline-offset: 2px; cursor: pointer; white-space: nowrap; }
+button.act:hover { color: var(--ui-accent-ink); }
+@media (max-width: 560px) { .hide-sm { display: none; } }
+
+/* Next visit */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); }
+.visit ol { margin: 0; padding-left: 1.2em; font-size: var(--step--1); }
+.visit ol li { padding: 1px 0; }
+.script { font-size: var(--step--1); border-left: 1px solid var(--ui-text); padding: 2px 0 2px 10px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 560px) { .visit { grid-template-columns: minmax(0, 1fr); } }
+
+/* Forms */
+form { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.checks { columns: 2; column-gap: 10px; font-size: 12.5px; border: 1px solid var(--ui-hair); padding: 6px 8px; }
+.checks label { display: flex; gap: 6px; align-items: flex-start; font-weight: 400; margin: 0; padding: 1px 0; break-inside: avoid; font-size: 12.5px; }
+.checks input { margin: 2px 0 0; accent-color: var(--ui-accent); }
+textarea.input { min-height: 48px; resize: vertical; }
+details > summary { cursor: pointer; font-size: var(--step--1); font-weight: 600; list-style-position: inside; }
+.status { font-size: 12px; min-height: 1em; }
+.status.bad { color: var(--ui-accent-ink); }
+@media (max-width: 380px) { .checks { columns: 1; } .row2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bars */
+.wty-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; padding: 5px 0; border-bottom: 1px solid var(--ui-hair); font-size: var(--step--1); }
+.wty-row:last-child { border-bottom: none; }
+.bar { grid-column: 1 / -1; height: 4px; background: var(--ui-hair); }
+.bar > i { display: block; height: 100%; background: var(--ui-text); }
+.spark { display: block; width: 100%; height: 34px; }
+
+/* Upgrades list */
+td select.input { padding: 2px 4px; font-size: 12px; width: auto; }
+tr.done td { color: var(--ui-text-dim); }
+button.idea { background: none; border: none; padding: 0; font: inherit; font-weight: 600; color: var(--ui-text); cursor: pointer; text-align: left; }
+button.idea::before { content: "+"; display: inline-block; width: 1em; font-family: var(--ui-font-mono); font-weight: 400; color: var(--ui-text-dim); }
+button.idea[aria-expanded="true"]::before { content: "\2013"; }
+button.idea:hover { text-decoration: underline; text-decoration-color: var(--ui-accent); text-underline-offset: 2px; }
+span.idea-plain { font-weight: 600; padding-left: 1em; }
+tr.done button.idea { color: var(--ui-text-dim); }
+.empty { font-size: var(--step--1); color: var(--ui-text-dim); padding: 8px 0; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button, .essential-filters button { transition: none; } }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <header class="top">
+    <div>
+      <p class="eyebrow">2026 Mazda CX-30 2.5 Turbo Premium Plus · AWD</p>
+      <h1>CX-30 Logbook</h1>
+      <p class="small dim" id="carLine">2.5 Turbo · AWD</p>
+    </div>
+    <div class="head-right">
+      <div class="essential-filters theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+      <nav class="jump" aria-label="Sections">
+        <a href="#due">Due</a><a href="#visit">Next visit</a><a href="#add">Log</a><a href="#history">History</a>
+        <a href="#tires">Tires</a><a href="#upgrades">Upgrades</a><a href="#warranty">Warranty</a><a href="#specs">Specs</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="figures" aria-label="Summary">
+    <div class="fig"><span class="v" id="fOdo">—</span><span class="k">Odometer, mi</span></div>
+    <div class="fig"><span class="v" id="fPace">—</span><span class="k" id="fPaceK">Miles per year</span></div>
+    <div class="fig"><span class="v" id="fNext">—</span><span class="k" id="fNextK">Next service</span></div>
+    <div class="fig"><span class="v" id="fDue">—</span><span class="k">Overdue · due soon</span></div>
+    <div class="fig"><span class="v" id="fSpent">—</span><span class="k" id="fSpentK">Spent this year</span></div>
+  </div>
+
+  <p class="notice" id="dbNotice" hidden></p>
+  <p class="notice" id="welcomeNotice" hidden>No records on this phone yet. <a href="#backup">Import your backup file</a> to bring your logbook over.</p>
+  <p class="notice" id="setupNotice" hidden>Add the in-service and purchase dates under <a href="#warranty">Car details</a> to start every clock where the factory started it.</p>
+
+  <div class="grid12">
+    <div class="main">
+      <section id="due" aria-labelledby="dueH">
+        <div class="sec-head">
+          <h2 id="dueH">Maintenance schedule</h2>
+          <div class="essential-filters" role="group" aria-label="Show">
+            <button type="button" id="fAll" aria-pressed="true">All</button>
+            <button type="button" id="fMazda" aria-pressed="false">Mazda only</button>
+            <button type="button" id="fSoon" aria-pressed="false">Due in 90 days</button>
+          </div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th>Item</th><th class="hide-sm">Every</th><th class="hide-sm">Last done</th><th>Next due</th><th></th></tr></thead>
+          <tbody id="dueBody"></tbody>
+        </table></div>
+        <p class="tiny dim" id="dueNote" style="margin-top:6px"></p>
+      </section>
+
+      <section id="visit" aria-labelledby="visitH">
+        <div class="sec-head"><h2 id="visitH">Next shop visit</h2><span class="meta" id="visitMeta"></span></div>
+        <div class="visit">
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px">Bundle these</p>
+            <ol id="visitList"></ol>
+          </div>
+          <div>
+            <p class="eyebrow" style="margin-bottom:4px">Tell the shop</p>
+            <div class="script" id="script"></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+              <button class="button" type="button" id="copyBtn">Copy visit list</button>
+              <span class="status" id="copyStatus" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" aria-labelledby="histH">
+        <div class="sec-head">
+          <h2 id="histH">Service history</h2>
+          <span class="meta"><span id="histMeta"></span> <button class="act" type="button" id="exportBtn" hidden>Export CSV</button></span>
+        </div>
+        <div id="histBody"></div>
+      </section>
+
+      <section id="upgrades" aria-labelledby="upgH">
+        <div class="sec-head"><h2 id="upgH">Upgrades &amp; ideas</h2><span class="meta" id="upgMeta"></span></div>
+        <div class="tw"><table>
+          <thead><tr><th>Upgrade</th><th class="num hide-sm">Rough cost</th><th>Status</th></tr></thead>
+          <tbody id="upgBody"></tbody>
+        </table></div>
+        <details id="rejBox" style="margin-top:8px" hidden>
+          <summary id="rejSum">Rejected</summary>
+          <div class="tw" style="margin-top:4px"><table><tbody id="rejBody"></tbody></table></div>
+        </details>
+        <details style="margin-top:8px">
+          <summary>Add an idea</summary>
+          <form id="upgForm" style="margin-top:8px">
+            <div class="row2">
+              <div><label for="uTitle">Upgrade</label><input class="input" id="uTitle" required maxlength="80" placeholder="e.g. Wheel locks"></div>
+              <div><label for="uCat">Category</label><select class="input" id="uCat"><option>Tires &amp; wheels</option><option>Protection</option><option>Comfort</option><option>Tech</option><option>Safety &amp; roadside</option><option>Other</option></select></div>
+            </div>
+            <div class="row2">
+              <div><label for="uEst">Rough cost</label><input class="input" id="uEst" maxlength="40" placeholder="$150–250"></div>
+              <div><label for="uStatus">Status</label><select class="input" id="uStatus"><option value="idea">Idea</option><option value="planned">Planned</option><option value="done">Done</option></select></div>
+            </div>
+            <div><label for="uNotes">Notes</label><textarea class="input" id="uNotes" maxlength="600"></textarea></div>
+            <div><button class="button button--primary" type="submit">Add idea</button></div>
+          </form>
+        </details>
+      </section>
+    </div>
+
+    <aside class="side">
+      <section id="add" aria-labelledby="addH">
+        <div class="sec-head"><h2 id="addH">Log service or mileage</h2></div>
+        <form id="logForm">
+          <div class="row2">
+            <div><label for="lDate">Date</label><input class="input" type="date" id="lDate" required></div>
+            <div><label for="lMiles">Odometer, mi</label><input class="input" type="number" id="lMiles" inputmode="numeric" min="0" max="400000" step="1" placeholder="3450"></div>
+          </div>
+          <div>
+            <span id="lItemsL" style="display:block;font-size:var(--step--1);font-weight:600;margin-bottom:4px">What was done</span>
+            <div class="checks" id="lItems" role="group" aria-labelledby="lItemsL"></div>
+            <span class="field-message">Leave it empty to log just a mileage reading.</span>
+          </div>
+          <div><label for="lOther">Anything else</label><input class="input" id="lOther" maxlength="120" placeholder="Fixed door-panel rattle"></div>
+          <div class="row2">
+            <div><label for="lShop">Where</label><input class="input" id="lShop" maxlength="80" placeholder="Dealer, DIY"></div>
+            <div><label for="lCost">Cost, $</label><input class="input" type="number" id="lCost" inputmode="decimal" min="0" step="0.01"></div>
+          </div>
+          <div><label for="lNotes">Notes</label><textarea class="input" id="lNotes" maxlength="1000" placeholder="Oil brand, parts, what the shop said"></textarea></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="button button--primary" type="submit" id="lSubmit">Save to log</button>
+            <button class="button" type="reset">Clear</button>
+            <span class="status" id="lStatus" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section id="tires" aria-labelledby="tireH">
+        <div class="sec-head"><h2 id="tireH">Tires</h2><span class="meta">215/55R18 95H</span></div>
+        <div id="tireBody"></div>
+      </section>
+
+      <section id="warranty" aria-labelledby="wtyH">
+        <div class="sec-head"><h2 id="wtyH">Warranty</h2><span class="meta">from in-service date</span></div>
+        <div id="wtyBody"></div>
+        <details id="carDetails" style="margin-top:8px">
+          <summary>Car details</summary>
+          <form id="carForm" style="margin-top:8px">
+            <div class="row2">
+              <div><label for="cInService">In-service date</label><input class="input" type="date" id="cInService"></div>
+              <div><label for="cPurchase">Purchase date</label><input class="input" type="date" id="cPurchase"></div>
+            </div>
+            <div class="row2">
+              <div><label for="cPMiles">Odometer at purchase</label><input class="input" type="number" id="cPMiles" min="0" step="1"></div>
+              <div><label for="cPlan">Oil change plan</label><select class="input" id="cPlan"><option value="normal">Normal · 10k mi / 12 mo</option><option value="severe">Severe · 5k mi / 6 mo</option></select></div>
+            </div>
+            <div class="row2">
+              <div><label for="cRegMonth">Registration renews</label><select class="input" id="cRegMonth"><option value="">Not set</option></select></div>
+              <div><label for="cTireDot">Tire DOT date (WWYY)</label><input class="input" id="cTireDot" maxlength="4" inputmode="numeric" placeholder="2425"></div>
+            </div>
+            <div class="row2">
+              <div><label for="cVin">VIN</label><input class="input" id="cVin" maxlength="17" autocapitalize="characters" spellcheck="false"></div>
+              <div><label for="cDealerPhone">Dealer phone</label><input class="input" id="cDealerPhone" maxlength="30" inputmode="tel"></div>
+            </div>
+            <div class="row2">
+              <div><label for="cInsurer">Insurer</label><input class="input" id="cInsurer" maxlength="60"></div>
+              <div><label for="cRoadside">Roadside phone</label><input class="input" id="cRoadside" maxlength="30"></div>
+            </div>
+            <span class="field-message">The in-service date is on the CARFAX. The tire date is the last four digits after "DOT" on the sidewall.</span>
+            <div style="display:flex;gap:8px;align-items:center"><button class="button button--primary" type="submit">Save details</button><span class="status" id="cStatus" role="status"></span></div>
+          </form>
+        </details>
+      </section>
+
+      <section id="specs" aria-labelledby="specH">
+        <div class="sec-head"><h2 id="specH">Specs</h2><span class="meta"><a href="https://www.mazdausa.com/static/manuals/2026/cx-30/contents/69031000.html" target="_blank" rel="noopener">owner's manual</a></span></div>
+        <div class="essential-specs">
+          <div class="spec-row"><span>Engine oil</span><span>SAE 5W-30 · 5.1 qt w/ filter</span></div>
+          <div class="spec-row"><span>Tire pressure, cold</span><span>38 front · 36 rear psi</span></div>
+          <div class="spec-row"><span>Spare</span><span>T135/80D17 · 60 psi</span></div>
+          <div class="spec-row"><span>Fuel</span><span>87: 227 hp · 93: 250 hp</span></div>
+          <div class="spec-row"><span>Tank</span><span>12.7 gal</span></div>
+          <div class="spec-row"><span>Coolant</span><span>Mazda FL-22 only</span></div>
+          <div class="spec-row"><span>Transmission</span><span>Mazda ATF FZ</span></div>
+          <div class="spec-row"><span>Diff · transfer case</span><span>Hypoid Gear Oil SG1</span></div>
+          <div class="spec-row"><span>Brake fluid</span><span>DOT 3</span></div>
+        </div>
+      </section>
+
+      <section id="contacts" aria-labelledby="conH">
+        <div class="sec-head"><h2 id="conH">Contacts</h2></div>
+        <div class="essential-specs" id="conBody"></div>
+      </section>
+
+      <section id="backup" aria-labelledby="bakH">
+        <div class="sec-head"><h2 id="bakH">Backup</h2><span class="meta" id="bakMeta"></span></div>
+        <p class="small dim" style="margin-bottom:8px">Everything lives only in this app on this phone. Export a backup to Files or iCloud Drive now and then; import one to restore or move phones.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="button" type="button" id="bakExport">Export backup</button>
+          <label class="button file-btn" for="bakFile" style="margin:0;font-weight:500">Import backup<input type="file" id="bakFile" accept=".json,application/json"></label>
+        </div>
+        <div id="bakConfirm" hidden style="margin-top:8px">
+          <p class="small" id="bakConfirmText"></p>
+          <div style="display:flex;gap:8px;margin-top:6px"><button class="button button--primary" type="button" id="bakReplace">Replace everything</button><button class="button" type="button" id="bakCancel">Cancel</button></div>
+        </div>
+        <span class="status" id="bakStatus" role="status" style="display:block;margin-top:6px"></span>
+      </section>
+    </aside>
+  </div>
+  <p class="tiny dim" style="border-top:1px solid var(--ui-hair);padding-top:8px">Mazda intervals from the 2026 CX-30 owner's manual (US, normal driving, 2.5 Turbo). Items marked Suggested are extras, not Mazda requirements. Your records are stored only on this device; export a backup now and then. Styling: less-is-more-ui (GPL-3.0).</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DEFAULT_MPY = 4700, SOON_DAYS = 45, SOON_MILES = 750, VISIT_DAYS = 90;
+  var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+  var SCHEDULE = [
+    { id: "oil", name: "Engine oil & filter", shop: "Oil and filter: Mazda 5W-30, 5.1 qt. Reset the oil data.", miles: 10000, months: 12, severe: { miles: 5000, months: 6 }, src: "mazda" },
+    { id: "inspect", name: "Every-service inspection", shop: "Standard inspection: brakes, belts, fluid levels, tires, lights.", miles: 10000, months: 12, src: "mazda" },
+    { id: "rotate", name: "Tire rotation", shop: "Rotate tires; set 38 front / 36 rear psi.", miles: 10000, months: null, src: "mazda", note: "Mazda sets miles only; easiest with the oil change." },
+    { id: "inspect2", name: "Chassis inspection", shop: "20k / 2-year inspection: lines, booster, steering, suspension, boots; torque chassis bolts.", miles: 20000, months: 24, src: "mazda" },
+    { id: "cabin", name: "Cabin air filter", shop: "Cabin air filter.", miles: 30000, months: 24, src: "mazda", note: "Five-minute DIY behind the glovebox." },
+    { id: "airfilter", name: "Engine air filter", shop: "Engine air filter.", miles: 30000, months: 36, src: "mazda" },
+    { id: "inspect4", name: "Exhaust & emission hoses", shop: "40k / 4-year inspection: exhaust, heat shields, emission hoses.", miles: 40000, months: 48, src: "mazda" },
+    { id: "plugs", name: "Spark plugs", shop: "Spark plugs (2.5 Turbo interval).", miles: 40000, months: null, src: "mazda", note: "Turbo interval; the non-turbo is 75,000." },
+    { id: "coolant", name: "Engine coolant", shop: "Coolant: Mazda FL-22 only.", miles: 120000, months: 120, after: { miles: 60000, months: 60 }, src: "mazda", note: "FL-22 only. Then every 60,000 mi / 5 yrs." },
+    { id: "pressure", name: "Tire pressure check", shop: null, miles: null, months: 1, src: "suggested", note: "38 front, 36 rear, cold." },
+    { id: "battery", name: "12V battery test", shop: "Test the 12V battery.", miles: null, months: 12, src: "suggested", note: "Short trips and parked weeks wear it." },
+    { id: "wipers", name: "Wiper blades", shop: "Wiper blades.", miles: null, months: 12, src: "suggested", note: "Sun ages them before rain does." },
+    { id: "recall", name: "Recall check", shop: "Check for open recalls and service campaigns.", miles: null, months: 6, src: "suggested", link: "https://www.nhtsa.gov/recalls" },
+    { id: "brakefluid", name: "Brake fluid flush", shop: "Brake fluid flush, DOT 3.", miles: null, months: 36, src: "suggested", note: "Not in Mazda's US schedule; optional." },
+    { id: "registration", name: "Registration renewal", shop: null, miles: null, months: 12, src: "suggested", registration: true, note: "CA DMV; no smog for 8 model years." },
+    { id: "tireage", name: "Replace tires by age", shop: null, miles: null, months: 72, src: "suggested", tireAge: true, note: "At this mileage tires age out before they wear out." }
+  ];
+  var BY_ID = {}; SCHEDULE.forEach(function (s) { BY_ID[s.id] = s; });
+
+  var state = { profile: {}, log: [], upgrades: [], filter: "all", db: null, dbReady: false };
+
+  // ---------- helpers ----------
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : String(v));
+    });
+    (kids || []).forEach(function (c) { if (c == null) return; el.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return el;
+  }
+  function $(id) { return document.getElementById(id); }
+  function parseDate(s) { if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+  function fmtDate(d, short) { return d ? d.toLocaleDateString(undefined, short ? { month: "short", year: "numeric" } : { year: "numeric", month: "short", day: "numeric" }) : "—"; }
+  function iso(d) { var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day; }
+  function addMonths(d, n) { var r = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); if (r.getDate() !== d.getDate()) r.setDate(0); return r; }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+  function num(n) { return n == null || isNaN(n) ? "—" : Math.round(n).toLocaleString(); }
+  function money(n, cents) { return n == null || n === "" || isNaN(n) ? "" : "$" + Number(n).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: cents ? 2 : 0 }); }
+  function today() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function intervalText(iv) {
+    var p = [];
+    if (iv.miles) p.push(num(iv.miles) + " mi");
+    if (iv.months) p.push(iv.months >= 12 && iv.months % 12 === 0 ? (iv.months / 12) + " yr" : iv.months + " mo");
+    return p.join(" / ");
+  }
+
+  // ---------- derived ----------
+  function readings() {
+    var r = [], p = state.profile;
+    if (p.purchaseDate && isNum(p.purchaseMiles)) r.push({ d: parseDate(p.purchaseDate), m: p.purchaseMiles });
+    state.log.forEach(function (e) { var d = parseDate(e.date); if (d && isNum(e.miles)) r.push({ d: d, m: e.miles }); });
+    return r.sort(function (a, b) { return a.d - b.d; });
+  }
+  function currentMiles() {
+    var best = isNum(state.profile.purchaseMiles) ? state.profile.purchaseMiles : null;
+    state.log.forEach(function (e) { if (isNum(e.miles) && (best == null || e.miles > best)) best = e.miles; });
+    return best;
+  }
+  function milesPerYear() {
+    var r = readings();
+    if (r.length >= 2) {
+      var a = r[0], b = r[r.length - 1], days = daysBetween(a.d, b.d);
+      if (days >= 60 && b.m > a.m) return { v: (b.m - a.m) / days * 365, from: "your log" };
+    }
+    return { v: DEFAULT_MPY, from: "past pace" };
+  }
+  function tireMade() {
+    var s = String(state.profile.tireDot || "");
+    if (!/^\d{4}$/.test(s)) return null;
+    var wk = Number(s.slice(0, 2)), yr = 2000 + Number(s.slice(2));
+    if (wk < 1 || wk > 53) return null;
+    return new Date(yr, 0, 1 + (wk - 1) * 7);
+  }
+  function baseline(item) {
+    var p = state.profile, ins = parseDate(p.inService), pur = parseDate(p.purchaseDate);
+    if (item.registration && p.regMonth) {
+      var t = today(), m = Number(p.regMonth) - 1, d = new Date(t.getFullYear(), m, 1);
+      if (d <= t) d = new Date(t.getFullYear() + 1, m, 1);
+      return { date: addMonths(d, -12), miles: null };
+    }
+    if (item.tireAge) { var made = tireMade(); if (made) return { date: made, miles: null }; }
+    if (item.src === "mazda" && ins) return { date: ins, miles: 0 };
+    if (pur) return { date: pur, miles: isNum(p.purchaseMiles) ? p.purchaseMiles : null };
+    if (ins) return { date: ins, miles: 0 };
+    return null;
+  }
+  function lastDone(id) {
+    var best = null;
+    state.log.forEach(function (e) {
+      if (!e.items || e.items.indexOf(id) < 0) return;
+      var d = parseDate(e.date); if (!d) return;
+      if (!best || d > best.date) best = { date: d, miles: isNum(e.miles) ? e.miles : null };
+    });
+    return best;
+  }
+  function intervalFor(item, last) {
+    if (item.after && last) return { miles: item.after.miles, months: item.after.months };
+    if (item.severe && state.profile.oilPlan === "severe") return { miles: item.severe.miles, months: item.severe.months };
+    return { miles: item.miles, months: item.months };
+  }
+  function evaluate(item) {
+    var last = lastDone(item.id), base = last || baseline(item), iv = intervalFor(item, last);
+    var now = today(), cur = currentMiles(), mpy = milesPerYear().v;
+    var r = { item: item, last: last, iv: iv, status: "unknown" };
+    if (!base) return r;
+    var byTime = iv.months ? addMonths(base.date, iv.months) : null;
+    var dueMiles = (iv.miles && base.miles != null) ? base.miles + iv.miles : null;
+    var byMiles = (dueMiles != null && cur != null) ? new Date(now.getTime() + Math.max(-3650, (dueMiles - cur) / mpy * 365) * 86400000) : null;
+    r.projected = byTime && byMiles ? (byTime < byMiles ? byTime : byMiles) : (byTime || byMiles);
+    r.dueMiles = dueMiles;
+    r.milesLeft = (dueMiles != null && cur != null) ? dueMiles - cur : null;
+    r.daysLeft = r.projected ? daysBetween(now, r.projected) : null;
+    if ((r.daysLeft != null && r.daysLeft < 0) || (r.milesLeft != null && r.milesLeft < 0)) r.status = "over";
+    else if ((r.daysLeft != null && r.daysLeft <= SOON_DAYS) || (r.milesLeft != null && r.milesLeft <= SOON_MILES)) r.status = "soon";
+    else r.status = "ok";
+    return r;
+  }
+  function allEvals() { return SCHEDULE.map(evaluate); }
+  var ORDER = { over: 0, soon: 1, ok: 2, unknown: 3 };
+  function sortEvals(rows) {
+    return rows.sort(function (a, b) {
+      if (ORDER[a.status] !== ORDER[b.status]) return ORDER[a.status] - ORDER[b.status];
+      return (a.projected ? a.projected.getTime() : Infinity) - (b.projected ? b.projected.getTime() : Infinity);
+    });
+  }
+
+  // ---------- render ----------
+  function renderFigures(evals) {
+    var cur = currentMiles(), mpy = milesPerYear();
+    $("fOdo").textContent = cur == null ? "—" : num(cur);
+    $("fPace").textContent = num(mpy.v);
+    $("fPaceK").textContent = "Miles / year, " + mpy.from;
+    var mazda = sortEvals(evals.filter(function (r) { return r.item.src === "mazda" && r.projected; }));
+    var next = mazda[0];
+    $("fNext").textContent = next ? fmtDate(next.projected, true) : "—";
+    $("fNextK").textContent = next ? "Next service: " + next.item.name.toLowerCase() : "Next service";
+    var over = evals.filter(function (r) { return r.status === "over"; }).length, soon = evals.filter(function (r) { return r.status === "soon"; }).length;
+    $("fDue").textContent = over + " · " + soon;
+    $("fDue").className = "v" + (over ? " alert" : "");
+    var yr = today().getFullYear(), spentYr = 0, spentAll = 0;
+    state.log.forEach(function (e) { if (isNum(e.cost)) { spentAll += e.cost; if ((e.date || "").slice(0, 4) === String(yr)) spentYr += e.cost; } });
+    $("fSpent").textContent = money(spentYr);
+    $("fSpentK").textContent = "Spent in " + yr + " · " + money(spentAll) + " total";
+    var p = state.profile, bits = [p.vin ? "VIN " + p.vin : "2.5 Turbo · AWD"];
+    if (p.color) bits.push(p.color + (p.interior ? " / " + p.interior : ""));
+    if (p.purchaseDate) bits.push("bought " + fmtDate(parseDate(p.purchaseDate)));
+    $("carLine").textContent = bits.join(" · ");
+    var empty = !Object.keys(p).length && !state.log.length && !state.upgrades.length;
+    $("welcomeNotice").hidden = !state.dbReady || !empty;
+    $("setupNotice").hidden = !state.dbReady || empty || !!(p.inService && p.purchaseDate);
+  }
+
+  function renderDue(evals) {
+    var body = $("dueBody"); body.textContent = "";
+    var rows = evals.filter(function (r) {
+      if (state.filter === "mazda") return r.item.src === "mazda";
+      if (state.filter === "soon") return r.status === "over" || r.status === "soon" || (r.daysLeft != null && r.daysLeft <= VISIT_DAYS);
+      return true;
+    });
+    sortEvals(rows);
+    if (!rows.length) { body.appendChild(h("tr", null, [h("td", { colspan: "5", class: "empty", text: "Nothing due in the next 90 days." })])); }
+    rows.forEach(function (r) {
+      var it = r.item;
+      var nameCell = h("td", null, [
+        h("span", { class: "mark", "aria-hidden": "true" }),
+        it.name,
+        h("span", { class: "tag", text: it.src === "mazda" ? "Mazda" : "Suggested" }),
+        it.note || it.link ? h("span", { class: "sub" }, [ it.note || "", it.link ? h("a", { href: it.link, target: "_blank", rel: "noopener", text: (it.note ? " " : "") + "nhtsa.gov/recalls" }) : null ]) : null
+      ]);
+      var whenTxt, whenSub = "";
+      if (r.status === "unknown") { whenTxt = "Needs a start date"; }
+      else {
+        whenTxt = (r.status === "over" ? "Overdue · " : "") + fmtDate(r.projected);
+        if (r.dueMiles != null) whenSub = "or " + num(r.dueMiles) + " mi" + (r.milesLeft != null && r.milesLeft > 0 ? " · " + num(r.milesLeft) + " to go" : "");
+      }
+      var lastTxt = r.last ? fmtDate(r.last.date) : "—";
+      var lastSub = r.last && r.last.miles != null ? num(r.last.miles) + " mi" : "";
+      body.appendChild(h("tr", { class: r.status }, [
+        nameCell,
+        h("td", { class: "hide-sm mono", style: "font-size:12px;white-space:nowrap", text: intervalText(r.iv) }),
+        h("td", { class: "hide-sm" }, [ h("span", { class: "mono", style: "font-size:12px", text: lastTxt }), lastSub ? h("span", { class: "sub", text: lastSub }) : null ]),
+        h("td", { class: "when" }, [ h("span", { class: "mono", style: "font-size:12px", text: whenTxt }), whenSub ? h("span", { class: "sub", text: whenSub }) : null ]),
+        h("td", null, [ state.db ? h("button", { class: "act", type: "button", text: "Log", "aria-label": "Log " + it.name, onclick: function () { prefill(it.id); } }) : null ])
+      ]));
+    });
+    var mpy = milesPerYear();
+    $("dueNote").textContent = "Whichever comes first, time or miles. Mileage dates are projected at " + num(mpy.v) + " mi a year (" + mpy.from + "). Soon means within " + SOON_DAYS + " days or " + num(SOON_MILES) + " mi.";
+  }
+
+  function visitItems(evals) {
+    return sortEvals(evals.filter(function (r) {
+      return r.item.shop && r.status !== "unknown" && (r.status !== "ok" || (r.daysLeft != null && r.daysLeft <= VISIT_DAYS));
+    }));
+  }
+  function renderVisit(evals) {
+    var items = visitItems(evals), list = $("visitList"), script = $("script");
+    list.textContent = ""; script.textContent = "";
+    if (!items.length) {
+      list.appendChild(h("li", { class: "dim", text: state.profile.inService || state.profile.purchaseDate ? "Nothing due in the next 90 days." : "Add your dates to plan a visit." }));
+      $("visitMeta").textContent = "";
+    } else {
+      var first = items[0];
+      $("visitMeta").textContent = "Book by " + fmtDate(first.projected);
+      items.forEach(function (r) { list.appendChild(h("li", null, [ r.item.name, h("span", { class: "dim", text: r.status === "over" ? " · overdue" : " · " + fmtDate(r.projected, true) }) ])); });
+    }
+    var lines = items.map(function (r) { return r.item.shop; });
+    lines.push("Oil is 5W-30 (not 0W-20). Coolant is FL-22 only. Tires 38 front / 36 rear psi.");
+    var cpo = cpoNote(); if (cpo) lines.push(cpo);
+    lines.forEach(function (t) { script.appendChild(h("span", { text: t })); });
+    script.dataset.text = "CX-30" + (state.profile.vin ? " (VIN " + state.profile.vin + ")" : "") + ", odometer " + (currentMiles() == null ? "?" : num(currentMiles())) + " mi:\n- " + lines.join("\n- ");
+  }
+  function cpoNote() {
+    var ins = parseDate(state.profile.inService); if (!ins) return null;
+    var end = addMonths(ins, 36);
+    return today() < end ? "Still under factory warranty to " + fmtDate(end) + ": anything that's failed is covered." : null;
+  }
+
+  function sparkline() {
+    var r = readings(); if (r.length < 2) return null;
+    var w = 300, hgt = 34, pad = 3, t0 = r[0].d.getTime(), t1 = r[r.length - 1].d.getTime(), m0 = r[0].m, m1 = r[r.length - 1].m;
+    if (t1 === t0 || m1 === m0) return null;
+    var pts = r.map(function (p) { return [pad + (p.d.getTime() - t0) / (t1 - t0) * (w - 2 * pad), hgt - pad - (p.m - m0) / (m1 - m0) * (hgt - 2 * pad)]; });
+    var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 " + w + " " + hgt); svg.setAttribute("class", "spark"); svg.setAttribute("preserveAspectRatio", "none");
+    svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Odometer from " + num(m0) + " to " + num(m1) + " miles");
+    var pl = document.createElementNS(ns, "polyline");
+    pl.setAttribute("points", pts.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" "));
+    pl.setAttribute("fill", "none"); pl.setAttribute("stroke", "currentColor"); pl.setAttribute("stroke-width", "1.5"); pl.setAttribute("vector-effect", "non-scaling-stroke");
+    svg.appendChild(pl);
+    var last = pts[pts.length - 1], c = document.createElementNS(ns, "circle");
+    c.setAttribute("cx", last[0]); c.setAttribute("cy", last[1]); c.setAttribute("r", "2.5"); c.setAttribute("fill", "var(--ui-accent)");
+    svg.appendChild(c);
+    return svg;
+  }
+
+  function renderHistory() {
+    var body = $("histBody"); body.textContent = "";
+    $("exportBtn").hidden = !state.log.length;
+    if (!state.log.length) {
+      $("histMeta").textContent = "";
+      body.appendChild(h("p", { class: "empty", text: state.dbReady ? "No records yet. Log the purchase-day odometer or your first visit with the form." : "Loading your log…" }));
+      return;
+    }
+    var rows = state.log.slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+    var total = 0; rows.forEach(function (e) { if (isNum(e.cost)) total += e.cost; });
+    var cur = currentMiles(), start = state.profile.purchaseMiles, driven = (isNum(cur) && isNum(start)) ? cur - start : null;
+    $("histMeta").textContent = rows.length + (rows.length === 1 ? " record · " : " records · ") + money(total) + (driven > 0 && total ? " · " + money(total / driven, true) + "/mi" : "");
+    var sp = sparkline(); if (sp) body.appendChild(sp);
+    var tb = h("tbody");
+    rows.forEach(function (e) {
+      var what = (e.items || []).map(function (id) { return BY_ID[id] ? BY_ID[id].name : id; });
+      if (e.other) what.push(e.other);
+      tb.appendChild(h("tr", null, [
+        h("td", { class: "num", style: "text-align:left", text: fmtDate(parseDate(e.date)) }),
+        h("td", { class: "num", text: isNum(e.miles) ? num(e.miles) : "" }),
+        h("td", null, [ document.createTextNode(what.length ? what.join(", ") : "Mileage reading"), e.notes ? h("span", { class: "sub", text: e.notes }) : null ]),
+        h("td", { class: "hide-sm", text: e.shop || "" }),
+        h("td", { class: "num", text: money(e.cost, true) }),
+        h("td", null, [ state.db ? h("button", { class: "act", type: "button", text: "Delete", "aria-label": "Delete record from " + (e.date || ""), onclick: function (ev) { armDelete(ev.currentTarget, e._id); } }) : null ])
+      ]));
+    });
+    body.appendChild(h("div", { class: "tw" }, [ h("table", null, [
+      h("thead", null, [ h("tr", null, [ h("th", { text: "Date" }), h("th", { class: "num", text: "Miles" }), h("th", { text: "What" }), h("th", { class: "hide-sm", text: "Where" }), h("th", { class: "num", text: "Cost" }), h("th") ]) ]),
+      tb
+    ]) ]));
+  }
+  function armDelete(btn, id) {
+    if (btn.dataset.armed) { state.db.collection("log").doc(id).delete().catch(showDbError); return; }
+    btn.dataset.armed = "1"; btn.textContent = "Confirm";
+    setTimeout(function () { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = "Delete"; } }, 4000);
+  }
+
+  function renderTires() {
+    var box = $("tireBody"); box.textContent = "";
+    var made = tireMade(), now = today();
+    var rows = [];
+    if (made) {
+      var age = (now - made) / (365.25 * 86400000), replace = addMonths(made, 72);
+      rows.push(["Tire age", age.toFixed(1) + " yrs · replace by " + fmtDate(replace, true)]);
+    } else rows.push(["Tire age", "Add the DOT date in Car details"]);
+    rows.push(["When to replace", "When they look low or worn, or by about 6 years old"]);
+    var lastRot = lastDone("rotate");
+    if (lastRot) rows.push(["Last rotation", fmtDate(lastRot.date, true) + (lastRot.miles != null ? " · " + num(lastRot.miles) + " mi" : "")]);
+    rows.push(["Next set", "Michelin CrossClimate2, or Pirelli P7 AS Plus 3 for quiet"]);
+    rows.forEach(function (r) { box.appendChild(h("div", { class: "spec-row" }, [ h("span", { text: r[0] }), h("span", { text: r[1] }) ])); });
+  }
+
+  function renderWarranty() {
+    var box = $("wtyBody"); box.textContent = "";
+    var ins = parseDate(state.profile.inService);
+    if (!ins) { box.appendChild(h("p", { class: "empty", text: "Add the in-service date (on the CARFAX) under Car details." })); return; }
+    var fEnd = addMonths(ins, 36), now = today();
+    [
+      { name: "Factory bumper-to-bumper", s: ins, e: fEnd, mi: "36,000 mi" },
+      { name: "Mazda CPO limited", s: fEnd, e: addMonths(fEnd, 12), mi: "+12,000 mi" },
+      { name: "CPO powertrain + roadside", s: ins, e: addMonths(ins, 84), mi: "100,000 mi" }
+    ].forEach(function (w) {
+      var used = Math.min(1, Math.max(0, (now - w.s) / (w.e - w.s)));
+      box.appendChild(h("div", { class: "wty-row" }, [
+        h("span", { text: w.name }),
+        h("span", { class: "mono", style: "font-size:12px", text: (now > w.e ? "ended " : "") + fmtDate(w.e, true) + " · " + w.mi }),
+        h("div", { class: "bar", role: "img", "aria-label": Math.round(used * 100) + "% of the term used" }, [ h("i", { style: "width:" + (used * 100).toFixed(1) + "%" }) ])
+      ]));
+    });
+  }
+
+  var STATUS = { idea: "Idea", planned: "Planned", done: "Done", rejected: "Rejected" };
+  // Ideas start collapsed: only the title shows until it's opened. Open ones
+  // stay open across live updates for the rest of the visit.
+  var openIdeas = {};
+  function ideaCell(u, link) {
+    var hasMore = !!(u.notes || link);
+    var notes = hasMore ? h("span", { class: "sub", id: "idea-" + u._id }, [ u.notes || "", link ]) : null;
+    if (notes) notes.hidden = !openIdeas[u._id];
+    var title = hasMore
+      ? h("button", { class: "idea", type: "button", "aria-expanded": String(!!openIdeas[u._id]), "aria-controls": "idea-" + u._id, text: u.title || "", onclick: function (ev) {
+          openIdeas[u._id] = !openIdeas[u._id];
+          ev.currentTarget.setAttribute("aria-expanded", String(openIdeas[u._id]));
+          notes.hidden = !openIdeas[u._id];
+        } })
+      : h("span", { class: "idea-plain", text: u.title || "" });
+    return h("td", null, [ title, h("span", { class: "tag", text: u.category || "" }), notes ]);
+  }
+  function upgradeRow(u) {
+    var sel = h("select", { class: "input", "aria-label": "Status for " + (u.title || "upgrade"), onchange: function (ev) {
+      state.db.collection("upgrades").doc(u._id).update({ status: ev.target.value }).catch(showDbError);
+    } }, ["idea", "planned", "done", "rejected"].map(function (s) { var o = h("option", { value: s, text: STATUS[s] }); if (u.status === s) o.selected = true; return o; }));
+    if (!state.db) sel.disabled = true;
+    var link = u.link && /^https:\/\//.test(u.link) ? h("a", { href: u.link, target: "_blank", rel: "noopener", text: " Shop" }) : null;
+    return h("tr", { class: u.status === "done" || u.status === "rejected" ? "done" : "" }, [
+      ideaCell(u, link),
+      h("td", { class: "num hide-sm", text: u.est || "" }),
+      h("td", null, [ sel ])
+    ]);
+  }
+  function renderUpgrades() {
+    var tb = $("upgBody"), rb = $("rejBody"); tb.textContent = ""; rb.textContent = "";
+    var o = { planned: 0, idea: 1, done: 2 };
+    var all = state.upgrades.slice().sort(function (a, b) {
+      return ((o[a.status] != null ? o[a.status] : 1) - (o[b.status] != null ? o[b.status] : 1)) || ((a.order || 99) - (b.order || 99));
+    });
+    var ups = all.filter(function (u) { return u.status !== "rejected"; });
+    var rej = all.filter(function (u) { return u.status === "rejected"; });
+    var done = ups.filter(function (u) { return u.status === "done"; }).length, planned = ups.filter(function (u) { return u.status === "planned"; }).length;
+    $("upgMeta").textContent = all.length ? planned + " planned · " + done + " done · " + ups.length + " active" : "";
+    $("rejBox").hidden = !rej.length;
+    $("rejSum").textContent = "Rejected (" + rej.length + ")";
+    rej.forEach(function (u) { rb.appendChild(upgradeRow(u)); });
+    if (!ups.length) { tb.appendChild(h("tr", null, [ h("td", { colspan: "3", class: "empty", text: !state.dbReady ? "Loading…" : rej.length ? "Every idea is rejected. Add a new one below." : "No ideas yet. Add one below." }) ])); return; }
+    ups.forEach(function (u) { tb.appendChild(upgradeRow(u)); });
+  }
+
+  function renderContacts() {
+    var box = $("conBody"); box.textContent = "";
+    var p = state.profile;
+    [
+      ["Dealer service", [p.dealer, p.dealerPhone].filter(Boolean).join(" · ") || "Add in Car details"],
+      ["Insurer", p.insurer || "Add in Car details"],
+      ["Roadside", p.roadside || "Add the number from your CPO packet"],
+      ["Recalls", "nhtsa.gov/recalls · VIN above"]
+    ].forEach(function (r) { box.appendChild(h("div", { class: "spec-row" }, [ h("span", { text: r[0] }), h("span", { text: r[1] }) ])); });
+  }
+
+  function renderAll() {
+    var ev = allEvals();
+    renderFigures(ev); renderDue(ev); renderVisit(ev); renderHistory(); renderTires(); renderWarranty(); renderUpgrades(); renderContacts(); fillCarForm();
+  }
+
+  // ---------- forms ----------
+  function buildForms() {
+    var box = $("lItems");
+    SCHEDULE.forEach(function (s) {
+      if (s.registration || s.tireAge) return;
+      var id = "chk-" + s.id;
+      box.appendChild(h("label", { for: id }, [ h("input", { type: "checkbox", id: id, value: s.id }), s.name ]));
+    });
+    var reg = $("cRegMonth"); MONTHS.forEach(function (m, i) { reg.appendChild(h("option", { value: String(i + 1), text: m })); });
+    $("lDate").value = iso(today());
+  }
+  function prefill(id) {
+    var form = $("logForm"); form.reset(); $("lDate").value = iso(today());
+    var c = $("chk-" + id); if (c) c.checked = true;
+    $("add").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    setTimeout(function () { $("lMiles").focus({ preventScroll: true }); }, 250);
+    setStatus("lStatus", "Add the odometer, then save.");
+  }
+  var carDirty = false;
+  function fillCarForm() {
+    if (carDirty) return;
+    var p = state.profile;
+    $("cInService").value = p.inService || ""; $("cPurchase").value = p.purchaseDate || "";
+    $("cPMiles").value = isNum(p.purchaseMiles) ? p.purchaseMiles : "";
+    $("cPlan").value = p.oilPlan === "severe" ? "severe" : "normal";
+    $("cRegMonth").value = p.regMonth ? String(p.regMonth) : "";
+    $("cTireDot").value = p.tireDot || ""; $("cInsurer").value = p.insurer || ""; $("cRoadside").value = p.roadside || "";
+    $("cVin").value = p.vin || ""; $("cDealerPhone").value = p.dealerPhone || "";
+  }
+  function setStatus(id, msg, bad) { var el = $(id); el.textContent = msg; el.className = "status" + (bad ? " bad" : ""); }
+  function numOrNull(v) { return v === "" || v == null ? null : Number(v); }
+
+  function wire() {
+    $("logForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!state.db) { setStatus("lStatus", "Saving isn't available in this view.", true); return; }
+      var items = Array.prototype.slice.call(document.querySelectorAll("#lItems input:checked")).map(function (i) { return i.value; });
+      var entry = {
+        date: $("lDate").value,
+        miles: $("lMiles").value === "" ? null : Math.round(Number($("lMiles").value)),
+        items: items, other: $("lOther").value.trim(), shop: $("lShop").value.trim(),
+        cost: numOrNull($("lCost").value), notes: $("lNotes").value.trim(),
+        createdAt: new Date().toISOString()
+      };
+      if (!entry.date) { setStatus("lStatus", "Pick a date.", true); return; }
+      if (!items.length && !entry.other && entry.miles == null) { setStatus("lStatus", "Add an odometer reading or tick what was done.", true); return; }
+      var cur = currentMiles();
+      if (entry.miles != null && cur != null && entry.miles < cur && entry.date >= iso(today())) { setStatus("lStatus", "That's below the last reading of " + num(cur) + " mi. Check the number.", true); return; }
+      var btn = $("lSubmit"); btn.disabled = true;
+      state.db.collection("log").add(entry).then(function () {
+        $("logForm").reset(); $("lDate").value = iso(today()); setStatus("lStatus", "Saved.");
+      }).catch(function (e) { setStatus("lStatus", errText(e), true); }).then(function () { btn.disabled = false; });
+    });
+    $("logForm").addEventListener("reset", function () { setTimeout(function () { $("lDate").value = iso(today()); }, 0); });
+
+    $("carForm").addEventListener("input", function () { carDirty = true; });
+    $("carForm").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!state.db) { setStatus("cStatus", "Saving isn't available in this view.", true); return; }
+      var dot = $("cTireDot").value.trim();
+      if (dot && !/^\d{4}$/.test(dot)) { setStatus("cStatus", "Tire date is four digits, week then year, like 2425.", true); return; }
+      var next = Object.assign({}, state.profile, {
+        inService: $("cInService").value || null, purchaseDate: $("cPurchase").value || null,
+        purchaseMiles: $("cPMiles").value === "" ? null : Math.round(Number($("cPMiles").value)),
+        oilPlan: $("cPlan").value, regMonth: $("cRegMonth").value ? Number($("cRegMonth").value) : null,
+        tireDot: dot || null, insurer: $("cInsurer").value.trim() || null, roadside: $("cRoadside").value.trim() || null,
+        vin: $("cVin").value.trim().toUpperCase() || null, dealerPhone: $("cDealerPhone").value.trim() || null
+      });
+      state.db.doc("car/profile").set(next).then(function () { carDirty = false; setStatus("cStatus", "Saved."); }).catch(function (e) { setStatus("cStatus", errText(e), true); });
+    });
+
+    $("upgForm").addEventListener("submit", function (ev) {
+      ev.preventDefault(); if (!state.db) return;
+      var title = $("uTitle").value.trim(); if (!title) return;
+      state.db.collection("upgrades").add({ title: title, category: $("uCat").value, est: $("uEst").value.trim(), status: $("uStatus").value, notes: $("uNotes").value.trim(), order: 99 })
+        .then(function () { $("upgForm").reset(); }).catch(showDbError);
+    });
+
+    [["fAll", "all"], ["fMazda", "mazda"], ["fSoon", "soon"]].forEach(function (pair) {
+      $(pair[0]).addEventListener("click", function () {
+        state.filter = pair[1];
+        ["fAll", "fMazda", "fSoon"].forEach(function (id) { $(id).setAttribute("aria-pressed", String(id === pair[0])); });
+        renderDue(allEvals());
+      });
+    });
+
+    $("copyBtn").addEventListener("click", function () {
+      var text = $("script").dataset.text || "";
+      var done = function () { setStatus("copyStatus", "Copied."); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents($("script"));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        setStatus("copyStatus", "Selected. Press Copy.");
+      };
+      try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+    });
+
+    $("exportBtn").addEventListener("click", function () {
+      var rows = [["date", "odometer_mi", "items", "other", "shop", "cost_usd", "notes"]];
+      state.log.slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); }).forEach(function (e) {
+        rows.push([e.date || "", isNum(e.miles) ? e.miles : "", (e.items || []).map(function (id) { return BY_ID[id] ? BY_ID[id].name : id; }).join("; "), e.other || "", e.shop || "", isNum(e.cost) ? e.cost : "", e.notes || ""]);
+      });
+      var csv = rows.map(function (r) { return r.map(function (c) { var s = String(c); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(","); }).join("\n");
+      saveFile("cx30-service-log.csv", csv, "text/csv");
+    });
+  }
+
+  function errText(e) {
+    if (!e) return "Something went wrong. Try again.";
+    if (e.code === "quota_exceeded") return "The log is full. Delete some old records, then try again.";
+    if (e.code === "storage") return "Couldn't save on this phone: storage is full or blocked.";
+    return "Couldn't save (" + (e.code || "error") + "). Try again in a moment.";
+  }
+  function showDbError(e) { var n = $("dbNotice"); n.hidden = false; n.textContent = errText(e); }
+
+  // ---------- data: stored on this device ----------
+  // A small local store that answers the same calls the page makes
+  // (doc/collection, set/add/update/delete, onSnapshot), saved to localStorage.
+  var STORE_KEY = "cx30-logbook-data-v1";
+  function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+  function LocalStore() {
+    var data = { profile: null, log: {}, upgrades: {} }, listeners = [];
+    try { var raw = localStorage.getItem(STORE_KEY); if (raw) { var d = JSON.parse(raw); data.profile = d.profile || null; data.log = d.log || {}; data.upgrades = d.upgrades || {}; } } catch (e) { /* start empty */ }
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); return Promise.resolve(); }
+      catch (e) { return Promise.reject({ code: "storage", message: String(e) }); }
+    }
+    function emit() { listeners.forEach(function (f) { f(); }); }
+    function commit() { return save().then(emit, function (e) { emit(); throw e; }); }
+    function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+    function snapCol(name) { return { docs: Object.keys(data[name]).map(function (id) { var o = data[name][id]; return { id: id, data: function () { return clone(o); } }; }) }; }
+    function listen(f) { listeners.push(f); setTimeout(f, 0); }
+    return {
+      doc: function () {
+        return {
+          set: function (v) { data.profile = clone(v); return commit(); },
+          onSnapshot: function (fn) { listen(function () { fn({ exists: !!data.profile, data: function () { return clone(data.profile); } }); }); }
+        };
+      },
+      collection: function (name) {
+        return {
+          add: function (v) { data[name][newId()] = clone(v); return commit(); },
+          doc: function (id) {
+            return {
+              update: function (patch) { if (!data[name][id]) return Promise.reject({ code: "invalid_argument" }); Object.assign(data[name][id], clone(patch)); return commit(); },
+              delete: function () { delete data[name][id]; return commit(); }
+            };
+          },
+          onSnapshot: function (fn) { listen(function () { fn(snapCol(name)); }); }
+        };
+      },
+      exportAll: function () {
+        function list(name) { return Object.keys(data[name]).map(function (id) { return Object.assign({ id: id }, clone(data[name][id])); }); }
+        return { app: "cx30-logbook", format: 1, exportedAt: new Date().toISOString(), profile: clone(data.profile) || {}, log: list("log"), upgrades: list("upgrades") };
+      },
+      importAll: function (obj) {
+        function byId(arr) { var out = {}; (arr || []).forEach(function (r, i) { var o = clone(r); var id = String(o.id || o._id || ("imported-" + i)); delete o.id; delete o._id; out[id] = o; }); return out; }
+        data = { profile: clone(obj.profile) || null, log: byId(obj.log), upgrades: byId(obj.upgrades) };
+        return commit();
+      }
+    };
+  }
+  function docs(snap) { return snap.docs.map(function (d) { var o = Object.assign({}, d.data()); o._id = d.id; return o; }); }
+  function connect() {
+    var db = LocalStore();
+    state.db = db;
+    var seen = {};
+    function got(k) { seen[k] = true; if (seen.p && seen.l && seen.u) state.dbReady = true; renderAll(); }
+    db.doc("car/profile").onSnapshot(function (s) { state.profile = s.exists ? Object.assign({}, s.data()) : {}; got("p"); });
+    db.collection("log").onSnapshot(function (s) { state.log = docs(s); got("l"); });
+    db.collection("upgrades").onSnapshot(function (s) { state.upgrades = docs(s); got("u"); });
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { /* best effort */ }
+  }
+
+  // ---------- files: share sheet on phones, download elsewhere ----------
+  function download(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function saveFile(name, text, mime) {
+    var blob = new Blob([text], { type: mime });
+    try {
+      var file = new File([blob], name, { type: mime });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: name }).catch(function (e) { if (!e || e.name !== "AbortError") download(blob, name); });
+      }
+    } catch (e) { /* fall through to a download */ }
+    download(blob, name); return Promise.resolve();
+  }
+
+  // ---------- backup ----------
+  var LAST_EXPORT_KEY = "cx30-logbook-last-export";
+  function renderBackupMeta() {
+    var t = null; try { t = localStorage.getItem(LAST_EXPORT_KEY); } catch (e) { /* none */ }
+    $("bakMeta").textContent = t ? "last export " + fmtDate(new Date(t)) : "never exported";
+  }
+  function wireBackup() {
+    var pending = null;
+    renderBackupMeta();
+    $("bakExport").addEventListener("click", function () {
+      var dump = state.db.exportAll();
+      saveFile("cx30-logbook-backup-" + iso(today()) + ".json", JSON.stringify(dump, null, 2), "application/json").then(function () {
+        try { localStorage.setItem(LAST_EXPORT_KEY, new Date().toISOString()); } catch (e) { /* not remembered */ }
+        renderBackupMeta(); setStatus("bakStatus", "Backup ready.");
+      });
+    });
+    $("bakFile").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0]; ev.target.value = "";
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        var obj = null;
+        try { obj = JSON.parse(String(r.result)); } catch (e) { obj = null; }
+        if (!obj || typeof obj !== "object" || !Array.isArray(obj.log) || !Array.isArray(obj.upgrades)) { setStatus("bakStatus", "That file isn't a CX-30 Logbook backup.", true); return; }
+        pending = obj;
+        var when = obj.exportedAt ? " from " + fmtDate(new Date(obj.exportedAt)) : "";
+        $("bakConfirmText").textContent = "Replace everything on this phone with the backup" + when + ": " + obj.log.length + " log records and " + obj.upgrades.length + " upgrade ideas?";
+        $("bakConfirm").hidden = false; setStatus("bakStatus", "");
+      };
+      r.onerror = function () { setStatus("bakStatus", "Couldn't read that file.", true); };
+      r.readAsText(f);
+    });
+    $("bakCancel").addEventListener("click", function () { pending = null; $("bakConfirm").hidden = true; });
+    $("bakReplace").addEventListener("click", function () {
+      if (!pending) return;
+      carDirty = false;
+      state.db.importAll(pending).then(function () { setStatus("bakStatus", "Imported."); }, function (e) { setStatus("bakStatus", errText(e), true); });
+      pending = null; $("bakConfirm").hidden = true;
+    });
+  }
+
+  // ---------- theme switch (per device, kept in this browser only) ----------
+  var THEME_KEY = "cx30-logbook-theme";
+  function applyTheme(choice) {
+    if (choice === "light" || choice === "dark") document.documentElement.setAttribute("data-lb-theme", choice);
+    else { choice = "auto"; document.documentElement.removeAttribute("data-lb-theme"); }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-choice]"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-choice") === choice));
+    });
+    return choice;
+  }
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* storage blocked: stay on Auto */ }
+    applyTheme(saved);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-choice]"), function (b) {
+      b.addEventListener("click", function () {
+        var c = applyTheme(b.getAttribute("data-theme-choice"));
+        try { if (c === "auto") localStorage.removeItem(THEME_KEY); else localStorage.setItem(THEME_KEY, c); } catch (e) { /* not remembered */ }
+      });
+    });
+  }
+
+  initTheme(); buildForms(); wire(); renderAll(); connect(); wireBackup();
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () { /* runs online only */ }); });
+  }
+})();
+</script>
+</body>
+</html>
