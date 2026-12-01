@@ -1,7 +1,7 @@
 // Offline support: keep a copy of the app's files on the phone.
 // Serve from that copy first, refresh it in the background when online,
 // so a new version shows up on the next launch. Bump CACHE to force a clean copy.
-const CACHE = "cx30-logbook-v1";
+const CACHE = "cx30-logbook-v2";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

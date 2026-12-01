@@ -1021,7 +1021,7 @@ tr.done button.idea { color: var(--ui-text-dim); }
         if (!obj || typeof obj !== "object" || !Array.isArray(obj.log) || !Array.isArray(obj.upgrades)) { setStatus("bakStatus", "That file isn't a CX-30 Logbook backup.", true); return; }
         pending = obj;
         var when = obj.exportedAt ? " from " + fmtDate(new Date(obj.exportedAt)) : "";
-        $("bakConfirmText").textContent = "Replace everything on this phone with the backup" + when + ": " + obj.log.length + " log records and " + obj.upgrades.length + " upgrade ideas?";
+        $("bakConfirmText").textContent = "Replace everything on this phone with the backup" + when + ": " + obj.log.length + (obj.log.length === 1 ? " log record" : " log records") + " and " + obj.upgrades.length + (obj.upgrades.length === 1 ? " upgrade idea?" : " upgrade ideas?");
         $("bakConfirm").hidden = false; setStatus("bakStatus", "");
       };
       r.onerror = function () { setStatus("bakStatus", "Couldn't read that file.", true); };
